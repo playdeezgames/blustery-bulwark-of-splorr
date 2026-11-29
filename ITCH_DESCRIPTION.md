@@ -1,7 +1,7 @@
 # itch.io page copy: Blustery Bulwark of SPLORR!!
 
 Page: https://thegrumpygamedev.itch.io/blustery-bulwark-of-splorr (a Draft since November 29, 2026, edit id 5473667, made through Chrome; first release booked for November 30, 2026, Coxswain ship 37). Pages comes first (`DESIGN.md`: a normal release, GitHub Pages first, itch.io on a Coxswain-booked day).
-**Draft, refreshed November 29, 2026 for the finished game (slice 4); the user has not approved it.** Nothing here is published by the repo. Cover: `assets/cover.png` (630 by 500, `tools/make_cover.py`). Screenshots: `assets/screenshots/` (twelve, rendered by `tools/make_shots.sh`; `12-end.png` is left off the page because it shows the ending).
+**Refreshed November 29, 2026 for the finished game (slice 4); approved by the user November 29, 2026 ("approve both drafts").** Nothing here is published by the repo. Cover: `assets/cover.png` (630 by 500, `tools/make_cover.py`). Screenshots: `assets/screenshots/` (twelve, rendered by `tools/make_shots.sh`; `12-end.png` is left off the page because it shows the ending).
 
 ## Short description (the one-line field)
 

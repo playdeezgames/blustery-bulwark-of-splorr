@@ -1,6 +1,6 @@
 # Blustery Bulwark is on itch.io
 
-*Draft for November 30, 2026 (not for the post: this line). Post type: Major update or launch. For the picture, use itch's hosted copy of the page's `11-roof.png` screenshot (compare it by md5 with `assets/screenshots/11-roof.png`). Not yet approved by the user.*
+*Draft for November 30, 2026 (not for the post: this line). Post type: Major update or launch. For the picture, use itch's hosted copy of the page's `11-roof.png` screenshot (compare it by md5 with `assets/screenshots/11-roof.png`). Approved by the user November 29, 2026.*
 
 A gale flattened yer farm. Next morning the herald proclaimed that His Lordship did it. So you climb his bulwark to have a word.
 
