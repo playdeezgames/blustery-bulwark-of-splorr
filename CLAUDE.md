@@ -21,7 +21,7 @@ tools/serve.sh                 # build and serve on http://localhost:${PORT:-800
 tools/pages.sh                 # tests, size build, copy into docs/ for GitHub Pages; never commits or pushes
 ./shippit.sh [--push]          # tests, size build, zip; butler push to itch.io only with --push (only on the user's "ship")
 python3 -I tools/extract_gfx.py [--sheet out.png]  # regenerate src/game/gfx.odin and font.odin (add tiles to PICKS)
-python3 -I tools/make_cover.py # regenerate the placeholder assets/cover.png
+python3 -I tools/make_cover.py # regenerate assets/cover.png (the itch.io cover)
 tools/make_shots.sh            # render a real frame natively: assets/screenshots/01-play.png and assets/portal.png (the portal card picture)
 ```
 

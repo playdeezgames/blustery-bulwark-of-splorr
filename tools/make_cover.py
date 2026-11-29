@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the placeholder itch.io cover, assets/cover.png (630x500), from the Urizen tiles and the
-DINOBYTE font the game uses. A real cover replaces it later. Run: python3 -I tools/make_cover.py"""
+"""Draws the itch.io cover, assets/cover.png (630x500), from the Urizen tiles and the DINOBYTE font
+the game uses: the title, the climber leaning into a gust, and the tagline. Run: python3 -I tools/make_cover.py"""
 import os
 from PIL import Image
 
@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sheet = Image.open(os.path.join(ROOT, 'tools/data/urizen_onebit_tileset__v2d0.png')).convert('RGB')
 font = Image.open(os.path.join(ROOT, 'tools/data/dbyte_1x.png')).convert('RGBA')
 
-BG, WALL, TITLE, SUB, PLAYER, DIM = (26, 28, 44), (148, 176, 194), (115, 239, 247), (244, 244, 244), (244, 244, 244), (86, 108, 134)
+BG, WALL, TITLE, SUB, PLAYER, DIM, GUST = (26, 28, 44), (148, 176, 194), (115, 239, 247), (244, 244, 244), (244, 244, 244), (86, 108, 134), (65, 166, 246)
 W, H = 630, 500
 img = Image.new('RGB', (W, H), BG)
 
@@ -40,7 +40,11 @@ for i in range(W // 36 + 1):
 text("BLUSTERY", 90, 9, TITLE)
 text("BULWARK", 170, 9, TITLE)
 text("of SPLORR!!", 260, 5, SUB)
-tile(104, 0, (W - 72) // 2, 330, 6, PLAYER)
-text("placeholder cover", H - 64, 2, DIM)
+px = (W - 72) // 2
+tile(104, 0, px, 326, 6, PLAYER)
+# Wind streaks blowing at the climber from the east, and on past to the west.
+for gx, gy in ((px + 96, 334), (px + 150, 360), (px + 108, 384), (px - 120, 346), (px - 168, 372)):
+    tile(80, 34, gx, gy, 3, GUST)
+text("Sixteen windy floors. One blowhard.", H - 70, 2, DIM)
 img.save(os.path.join(ROOT, 'assets/cover.png'))
 print("assets/cover.png", img.size)
