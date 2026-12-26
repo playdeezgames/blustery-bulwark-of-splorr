@@ -22,6 +22,7 @@ Command :: enum i32 {
 	Inventory,
 	Cast,
 	Sound, // toggles sound (slice 4 step 32)
+	About, // opens and closes the About screen (about.odin)
 }
 
 DIRECTION := [Command][2]int {
@@ -40,6 +41,7 @@ DIRECTION := [Command][2]int {
 	.Inventory  = {0, 0},
 	.Cast       = {0, 0},
 	.Sound      = {0, 0},
+	.About      = {0, 0},
 }
 
 FLOOR_COUNT :: 16 // the whole bulwark (decided November 13, 2026); room for every floor in the save
@@ -63,6 +65,7 @@ Mode :: enum u8 {
 	Shop, // inside a town shop (or at a carny's stall)
 	Notice, // meeting His Lordship, once (the key to floor 13's notice until the step 29 review)
 	End, // the end screen, after telling the herald what is at the top (ending.odin)
+	About, // credits and starting over, over any other screen (about.odin)
 }
 
 LOG_CAP :: 64 // characters per remembered message
@@ -173,6 +176,10 @@ Game :: struct {
 	sound_off:        bool, // S toggles; zero means on, so an older save starts with sound
 	sound_n:          u8, // sounds queued since the page last drained them
 	sounds:           [SOUND_QUEUE]Sound,
+	// The About screen (about.odin).
+	about_from:       Mode, // the screen it goes back to
+	about_row:        int,
+	about_sure:       bool, // Start over was pressed once
 }
 
 // The wind's parts, to study what each adds (November 15, 2026, at the user's request).
@@ -453,6 +460,10 @@ command :: proc(g: ^Game, c: Command) {
 		return
 	}
 	stop_travel(g)
+	if c == .About {
+		toggle_about(g) // likewise
+		return
+	}
 	g.fx_len, g.fx_blast = 0, false
 	if g.mode == .Automap {
 		g.mode = .Play // any command closes the map
@@ -488,6 +499,9 @@ command :: proc(g: ^Game, c: Command) {
 			g.mode = .Play
 		}
 		return
+	case .About:
+		about_command(g, c)
+		return
 	case .Play, .Automap:
 	}
 	defer open_learn_if_owed(g)
@@ -508,7 +522,7 @@ command :: proc(g: ^Game, c: Command) {
 		open_inventory(g)
 	case .Cast:
 		open_cast(g)
-	case .Sound: // handled at the top of command
+	case .Sound, .About: // handled at the top of command
 	}
 }
 
@@ -577,6 +591,12 @@ Pointer :: enum i32 {
 // cells); a right click or a tap inspects (touch moves with the d-pad; DESIGN.md).
 pointer :: proc(g: ^Game, sx, sy: int, kind: Pointer) {
 	stop_travel(g)
+	if g.mode != .Inventory && g.mode != .Shop && g.mode != .About { // where the panel shows the hint
+		if hint, ok := panel_hint_at(sx, sy); ok && hint == .About {
+			command(g, hint)
+			return
+		}
+	}
 	if g.mode != .Aim {
 		g.fx_len, g.fx_blast = 0, false
 	}
@@ -610,6 +630,9 @@ pointer :: proc(g: ^Game, sx, sy: int, kind: Pointer) {
 		return
 	case .Notice, .End:
 		g.mode = .Play
+		return
+	case .About:
+		about_pointer(g, sx, sy)
 		return
 	case .Play, .Automap:
 	}

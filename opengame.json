@@ -1,0 +1,13 @@
+{
+  "title": "Blustery Bulwark of SPLORR!!",
+  "tagline": "A gale flattened yer farm. Climb his windy bulwark and have a word.",
+  "description": "A Metaphor about hot air, in the shape of a tile-based roguelike. His Lordship says he blew down yer farm. Climb his bulwark, sixteen floors that get windier the higher you go. Gusts come on a pattern you can read; they push you and light creatures about, blow out yer torch and bend yer spells in flight. No classes: four attributes and a spell of yer choice at every level, twenty-one in all. Everything has weight and bulk. Potions, scrolls and jewellery need identifying, and some are cursed. Die and you wake in town, with yer pack lying where you fell. Keyboard (arrows or number pad, Enter, Space, Esc; I pack, M map, C cast, S sound, A about), mouse or gamepad. Yer climb is saved in the browser. Made by TheGrumpyGameDev with an AI agent (Claude Code), which wrote the code and tests, made the sounds and drafted the text at the author's direction.",
+  "genre": "rpg",
+  "kind": "game",
+  "controls": ["keyboard", "mouse", "gamepad"],
+  "players": "single",
+  "build": {
+    "command": "tools/opengame.sh",
+    "output": "build/opengame"
+  }
+}

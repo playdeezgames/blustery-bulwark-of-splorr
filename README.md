@@ -7,6 +7,7 @@ A tile-based roguelike metaphor by TheGrumpyGameDev, inspired by the kind of gam
 ```bash
 tools/test.sh     # native tests, wasm checks and a build
 tools/serve.sh    # build and serve on http://localhost:8000/
+tools/opengame.sh # the OpenGame build, without the page footer
 ```
 
 Credits: `assets/CREDITS.md`. Code by Claude Code (AI) at the author's direction.

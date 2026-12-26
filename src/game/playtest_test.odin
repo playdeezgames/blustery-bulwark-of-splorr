@@ -472,7 +472,7 @@ bot_step :: proc(g: ^Game, s: ^Bot_Stats) -> bool {
 			command(g, .Cancel)
 		}
 		return true
-	case .Inventory, .Cast, .Aim, .Automap:
+	case .Inventory, .Cast, .Aim, .Automap, .About:
 		command(g, .Cancel)
 		return true
 	case .Play:

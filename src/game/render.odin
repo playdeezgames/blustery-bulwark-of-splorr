@@ -29,6 +29,8 @@ draw_game :: proc(f: ^Frame, g: ^Game) {
 		draw_notice(f, g)
 	case .End:
 		draw_end(f, g)
+	case .About:
+		draw_about(f, g)
 	}
 	draw_log(f, g)
 	draw_panel(f, g)
@@ -297,11 +299,15 @@ draw_panel :: proc(f: ^Frame, g: ^Game) {
 	} else if g.mode == .Shop {
 		print(f, "Enter/OK: choose", x, SCREEN_H - 43, COLOR_DARK)
 		print(f, "Esc/Back: leave", x, SCREEN_H - 34, COLOR_DARK)
+	} else if g.mode == .About {
+		print(f, "Enter/OK: choose", x, SCREEN_H - 43, COLOR_DARK)
+		print(f, "Esc/Back: go back", x, SCREEN_H - 34, COLOR_DARK)
 	} else {
 		for h in PANEL_HINTS {
 			print(f, h.text, PANEL_X + 2 + h.x, PANEL_HINT_Y, COLOR_MID)
 		}
 		print(f, sound_hint(g), PANEL_X + 2, SOUND_HINT_Y, COLOR_MID)
+		print(f, ABOUT_HINT, PANEL_X + 2 + ABOUT_HINT_X, SOUND_HINT_Y, COLOR_MID)
 	}
 	print(f, "Version 1.0", x, SCREEN_H - 12, COLOR_DARK)
 }
@@ -318,14 +324,19 @@ PANEL_HINTS := [?]Panel_Hint{{"M map", 0, .Map}, {"I pack", 6 * GLYPH_W, .Invent
 
 // The sound toggle's hint, a row above the others (slice 4 step 32).
 SOUND_HINT_Y :: PANEL_HINT_Y - 10
+ABOUT_HINT :: "A about" // on the same row
+ABOUT_HINT_X :: 13 * GLYPH_W
 
 sound_hint :: proc(g: ^Game) -> string {
 	return g.sound_off ? "S sound: off" : "S sound: on"
 }
 
 panel_hint_at :: proc(sx, sy: int) -> (Command, bool) {
-	if sy >= SOUND_HINT_Y - 1 && sy < SOUND_HINT_Y + GLYPH_H - 1 && sx >= PANEL_X && sx < PANEL_X + 2 + text_width("S sound: off") + 2 {
+	if sy >= SOUND_HINT_Y - 1 && sy < SOUND_HINT_Y + GLYPH_H - 1 && sx >= PANEL_X && sx < PANEL_X + 2 + text_width("S sound: off") {
 		return .Sound, true
+	}
+	if sy >= SOUND_HINT_Y - 1 && sy < SOUND_HINT_Y + GLYPH_H - 1 && sx >= PANEL_X + ABOUT_HINT_X && sx < PANEL_X + 2 + ABOUT_HINT_X + text_width(ABOUT_HINT) + 2 {
+		return .About, true
 	}
 	if sy < PANEL_HINT_Y - 3 || sy >= PANEL_HINT_Y + GLYPH_H + 3 {
 		return .Wait, false
